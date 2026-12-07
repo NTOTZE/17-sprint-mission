@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit.config;
+package com.sprint.mission.discodeit.utils;
 
 import java.io.*;
 import java.nio.file.Files;

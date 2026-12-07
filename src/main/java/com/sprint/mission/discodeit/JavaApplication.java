@@ -15,6 +15,8 @@ import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.basic.BasicChannelService;
 import com.sprint.mission.discodeit.service.basic.BasicMessageService;
 import com.sprint.mission.discodeit.service.basic.BasicUserService;
+import com.sprint.mission.discodeit.utils.tester.TestRunner;
+import com.sprint.mission.discodeit.utils.tester.TestServiceType;
 
 public class JavaApplication {
 

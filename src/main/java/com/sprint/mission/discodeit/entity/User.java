@@ -1,9 +1,12 @@
 package com.sprint.mission.discodeit.entity;
 
+import lombok.Getter;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.UUID;
 
+@Getter
 public class User implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
@@ -25,8 +28,6 @@ public class User implements Serializable {
         update(name, imageUrl, email, password);
     }
 
-    /// // Setter
-
     public User update(String name, String imageUrl, String email, String password) {
         this.name = name;
         this.imageUrl = imageUrl;
@@ -35,37 +36,6 @@ public class User implements Serializable {
 
         this.updatedAt = System.currentTimeMillis();
         return this;
-    }
-
-    /// / Getter
-
-
-    public UUID getId() {
-        return id;
-    }
-
-    public Long getCreatedAt() {
-        return createdAt;
-    }
-
-    public Long getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPassword() {
-        return password;
     }
 
     @Override

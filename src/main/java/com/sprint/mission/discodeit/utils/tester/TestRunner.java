@@ -1,4 +1,4 @@
-package com.sprint.mission.discodeit;
+package com.sprint.mission.discodeit.utils.tester;
 
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.Message;
@@ -25,19 +25,11 @@ import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
 import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
 import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
-import javax.swing.*;
 import java.util.*;
 import java.util.stream.IntStream;
 
-enum TestServiceType {
-    JCF,
-    FILE,
-    BASIC_JCF,
-    BASIC_FILE,
-}
-
-class TestRunner {
-    TestRunner(TestServiceType type) {
+public class TestRunner {
+    public TestRunner(TestServiceType type) {
         ChannelService channelService = null;
         UserService userService = null;
         MessageService messageService = null;
