@@ -4,6 +4,7 @@ import lombok.Getter;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
 @Getter
@@ -12,9 +13,9 @@ public class Message  implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /// 도메인 공통 필드
-    private final UUID id = UUID.randomUUID();
-    private final Long createdAt = System.currentTimeMillis();
-    private Long updatedAt;
+    private final UUID id;
+    private final Instant createdAt;
+    private Instant updatedAt;
 
     /// 메세지 본문, 마크다운
     private String content;
@@ -23,18 +24,20 @@ public class Message  implements Serializable {
     /// 작성된 채널의 UUID
     private UUID channelId;
 
-    public Message(String content, UUID authorId, UUID channelId) {
-        update(content, authorId, channelId);
-    }
-
-    //// Setter
-
-    public Message update(String content, UUID authorId, UUID channelId) {
+    public Message(String content, UUID authorId, UUID channelId, Instant updatedAt, Instant createdAt) {
+        this.id = UUID.randomUUID();
         this.content = content;
         this.authorId = authorId;
         this.channelId = channelId;
+        this.updatedAt = updatedAt;
+        this.createdAt = createdAt;
+    }
 
-        this.updatedAt = System.currentTimeMillis();
+    public Message update(String content, UUID authorId, UUID channelId, Instant updatedAt) {
+        this.content = content;
+        this.authorId = authorId;
+        this.channelId = channelId;
+        this.updatedAt = updatedAt;
         return this;
     }
 

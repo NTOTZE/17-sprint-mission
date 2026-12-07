@@ -6,6 +6,7 @@ import com.sprint.mission.discodeit.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,7 +17,8 @@ public class BasicUserService implements UserService {
 
     @Override
     public User create(String name, String imageUrl, String email, String password) {
-        return userRepository.save(new User(name, imageUrl, email, password));
+        Instant now = Instant.now();
+        return userRepository.save(new User(name, imageUrl, email, password, now, now));
     }
 
     @Override
@@ -36,7 +38,7 @@ public class BasicUserService implements UserService {
 
     @Override
     public User update(UUID id, String name, String imageUrl, String email, String password) {
-        User entity = userRepository.findById(id).update(name, imageUrl, email, password);
+        User entity = userRepository.findById(id).update(name, imageUrl, email, password, Instant.now());
         return userRepository.save(entity);
     }
 

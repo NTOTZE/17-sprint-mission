@@ -6,6 +6,7 @@ import com.sprint.mission.discodeit.service.ChannelService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,7 +17,8 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public Channel create(String name, UUID serverId) {
-        return channelRepository.save(new Channel(name, serverId));
+        Instant now = Instant.now();
+        return channelRepository.save(new Channel(name, serverId, now, now));
     }
 
     @Override
@@ -36,7 +38,7 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public Channel update(UUID id, String name, UUID serverId) {
-        Channel entity = channelRepository.findById(id).update(name, serverId);
+        Channel entity = channelRepository.findById(id).update(name, serverId, Instant.now());
         return channelRepository.save(entity);
     }
 

@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.jcf;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
 
+import java.time.Instant;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -21,7 +22,8 @@ public class JCFUserService implements UserService {
 
     @Override
     public User create(String name, String imageUrl, String email, String password) {
-        User newUser = new User(name, imageUrl, email, password);
+        Instant now = Instant.now();
+        User newUser = new User(name, imageUrl, email, password, now, now);
         data.put(newUser.getId(), newUser);
         return newUser;
     }
@@ -57,7 +59,7 @@ public class JCFUserService implements UserService {
 
     @Override
     public User update(UUID id, String name, String imageUrl, String email, String password) {
-        return getCheckedData(id).update(name, imageUrl, email, password);
+        return getCheckedData(id).update(name, imageUrl, email, password, Instant.now());
     }
 
     @Override

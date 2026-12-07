@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.service.jcf;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.service.ChannelService;
 
+import java.time.Instant;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -21,7 +22,8 @@ public class JCFChannelService implements ChannelService {
 
     @Override
     public Channel create(String name, UUID serverId) {
-        Channel newChannel = new Channel(name, serverId);
+        Instant now = Instant.now();
+        Channel newChannel = new Channel(name, serverId, now, now);
         data.put(newChannel.getId(), newChannel);
         return newChannel;
     }
@@ -57,7 +59,7 @@ public class JCFChannelService implements ChannelService {
 
     @Override
     public Channel update(UUID id, String name, UUID serverId) {
-        return getCheckedData(id).update(name, serverId);
+        return getCheckedData(id).update(name, serverId, Instant.now());
     }
 
     @Override

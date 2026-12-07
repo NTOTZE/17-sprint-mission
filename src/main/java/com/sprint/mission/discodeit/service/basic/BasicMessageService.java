@@ -8,6 +8,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -25,7 +26,8 @@ public class BasicMessageService implements MessageService {
         if (channelRepository.findById(channelId) == null)
             return null;
 
-        return messageRepository.save(new Message(content, authorId, channelId));
+        Instant now = Instant.now();
+        return messageRepository.save(new Message(content, authorId, channelId, now, now));
     }
 
     @Override
@@ -45,7 +47,7 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public Message update(UUID id, String content, UUID authorId, UUID channelId) {
-        Message entity = messageRepository.findById(id).update(content, authorId, channelId);
+        Message entity = messageRepository.findById(id).update(content, authorId, channelId, Instant.now());
         return messageRepository.save(entity);
     }
 

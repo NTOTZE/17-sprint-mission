@@ -4,6 +4,7 @@ import lombok.Getter;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.Instant;
 import java.util.UUID;
 
 @Getter
@@ -12,9 +13,9 @@ public class User implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /// 도메인 공통 필드
-    private final UUID id = UUID.randomUUID();
-    private final Long createdAt = System.currentTimeMillis();
-    private Long updatedAt;
+    private final UUID id;
+    private final Instant createdAt;
+    private Instant updatedAt;
 
     /// 유저 프로필
     private String name;    //유저이름
@@ -24,17 +25,22 @@ public class User implements Serializable {
     private String email;
     private String password;
 
-    public User(String name, String imageUrl, String email, String password) {
-        update(name, imageUrl, email, password);
-    }
-
-    public User update(String name, String imageUrl, String email, String password) {
+    public User(String name, String imageUrl, String email, String password, Instant updatedAt, Instant createdAt) {
+        this.id = UUID.randomUUID();
         this.name = name;
         this.imageUrl = imageUrl;
         this.email = email;
         this.password = password;
+        this.updatedAt = updatedAt;
+        this.createdAt = createdAt;
+    }
 
-        this.updatedAt = System.currentTimeMillis();
+    public User update(String name, String imageUrl, String email, String password, Instant updatedAt) {
+        this.name = name;
+        this.imageUrl = imageUrl;
+        this.email = email;
+        this.password = password;
+        this.updatedAt = updatedAt;
         return this;
     }
 

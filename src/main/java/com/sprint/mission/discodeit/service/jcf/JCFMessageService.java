@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.service.ChannelService;
 import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
 
+import java.time.Instant;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -31,8 +32,8 @@ public class JCFMessageService implements MessageService {
             return null;
         if (channelService.findById(channelId) == null)
             return null;
-
-        Message newMessage = new Message(content, authorId, channelId);
+        Instant now = Instant.now();
+        Message newMessage = new Message(content, authorId, channelId, now, now);
         data.put(newMessage.getId(), newMessage);
         return newMessage;
     }
@@ -68,7 +69,7 @@ public class JCFMessageService implements MessageService {
 
     @Override
     public Message update(UUID id, String content, UUID authorId, UUID channelId) {
-        return getCheckedData(id).update(content, authorId, channelId);
+        return getCheckedData(id).update(content, authorId, channelId, Instant.now());
     }
 
     @Override

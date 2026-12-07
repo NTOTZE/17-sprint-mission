@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.service.UserService;
 
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -22,7 +23,8 @@ public class FileUserService implements UserService {
 
     @Override
     public User create(String name, String imageUrl, String email, String password) {
-        User entity = new User(name, imageUrl, email, password);
+        Instant now = Instant.now();
+        User entity = new User(name, imageUrl, email, password, now, now);
         return SerializedFileStore.serialize(entity, getPath(entity.getId()));
     }
 
@@ -53,7 +55,7 @@ public class FileUserService implements UserService {
 
     @Override
     public User update(UUID id, String name, String imageUrl, String email, String password) {
-        User entity = findById(id).update(name, imageUrl, email, password);
+        User entity = findById(id).update(name, imageUrl, email, password, Instant.now());
         return SerializedFileStore.serialize(entity, getPath(id));
     }
 

@@ -7,6 +7,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.service.UserService;
 
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -32,8 +33,8 @@ public class FileMessageService implements MessageService {
             return null;
         if (channelService.findById(channelId) == null)
             return null;
-
-        Message entity = new Message(content, authorId, channelId);
+        Instant now = Instant.now();
+        Message entity = new Message(content, authorId, channelId, now, now);
         return SerializedFileStore.serialize(entity, getPath(entity.getId()));
     }
 
@@ -64,7 +65,7 @@ public class FileMessageService implements MessageService {
 
     @Override
     public Message update(UUID id, String content, UUID authorId, UUID channelId) {
-        Message entity = findById(id).update(content, authorId, channelId);
+        Message entity = findById(id).update(content, authorId, channelId, Instant.now());
         return SerializedFileStore.serialize(entity, getPath(id));
     }
 
