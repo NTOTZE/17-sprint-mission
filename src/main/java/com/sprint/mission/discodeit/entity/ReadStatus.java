@@ -16,11 +16,11 @@ public class ReadStatus {
     private UUID userId;
     private UUID channelId;
 
-    public ReadStatus(UUID userId, UUID channelId, Instant updatedAt, Instant createdAt) {
+    public ReadStatus(UUID userId, UUID channelId, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.userId = userId;
         this.channelId = channelId;
-        this.updatedAt = updatedAt;
         this.createdAt = createdAt;
+        this.updatedAt = this.createdAt;
     }
 }

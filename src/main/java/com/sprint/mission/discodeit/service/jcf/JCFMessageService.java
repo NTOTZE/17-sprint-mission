@@ -32,8 +32,7 @@ public class JCFMessageService implements MessageService {
             return null;
         if (channelService.findById(channelId) == null)
             return null;
-        Instant now = Instant.now();
-        Message newMessage = new Message(content, authorId, channelId, now, now);
+        Message newMessage = new Message(content, authorId, channelId, Instant.now());
         data.put(newMessage.getId(), newMessage);
         return newMessage;
     }

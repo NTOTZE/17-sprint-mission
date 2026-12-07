@@ -15,10 +15,10 @@ public class UserStatus {
 
     private UUID userId;
 
-    public UserStatus(UUID userId, Instant updatedAt, Instant createdAt) {
+    public UserStatus(UUID userId, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.userId = userId;
-        this.updatedAt = updatedAt;
         this.createdAt = createdAt;
+        this.updatedAt = this.createdAt;
     }
 }

@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.utils.tester;
 
 import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
@@ -139,7 +140,7 @@ class ChannelTest extends TestCRUD<ChannelService, Channel> {
 
     @Override
     protected Channel create(ChannelService service, int index) {
-        return service.create("채널" + index, null);
+        return service.create(ChannelType.PUBLIC, "채널" + index, null);
     }
 
     @Override
@@ -164,7 +165,7 @@ class ChannelTest extends TestCRUD<ChannelService, Channel> {
 
     @Override
     protected Channel update(ChannelService service, UUID id) {
-        return service.update(id, "수정된 채널명", null);
+        return service.update(id, ChannelType.PUBLIC, "수정된 채널명", null);
     }
 
     @Override
@@ -179,8 +180,8 @@ class MessageTest extends TestCRUD<MessageService, Message> {
 
     MessageTest(MessageService messageService, UserService userService, ChannelService channelService) {
         super(messageService);
-        authorId = userService.create("메세지 작성자", "url", "email", "pw").getId();
-        channelId = channelService.create("메세지 테스트 채널", null).getId();
+        authorId = userService.create("메세지 작성자", "email", "pw").getId();
+        channelId = channelService.create(ChannelType.PUBLIC, "메세지 테스트 채널", null).getId();
     }
 
     @Override
@@ -227,7 +228,7 @@ class UserTest extends TestCRUD<UserService, User> {
 
     @Override
     protected User create(UserService service, int index) {
-        return service.create("유저 테스트" + index, "이미지Url", "이메일", "비번");
+        return service.create("유저 테스트" + index, "이메일", "비번");
     }
 
     @Override
@@ -252,7 +253,7 @@ class UserTest extends TestCRUD<UserService, User> {
 
     @Override
     protected User update(UserService service, UUID id) {
-        return service.update(id, "수정된 메세지 Content", "수정된Url", "수정된 이메일", "수정된 비번");
+        return service.update(id, "수정된 메세지 Content", "수정된 이메일", "수정된 비번");
     }
 
     @Override

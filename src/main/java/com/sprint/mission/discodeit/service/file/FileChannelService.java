@@ -1,5 +1,6 @@
 package com.sprint.mission.discodeit.service.file;
 
+import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.utils.SerializedFileStore;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.service.ChannelService;
@@ -22,9 +23,8 @@ public class FileChannelService implements ChannelService {
     /// / ChannelService Interface Override (CRUD)
 
     @Override
-    public Channel create(String name, UUID serverId) {
-        Instant now = Instant.now();
-        Channel entity = new Channel(name, serverId, now, now);
+    public Channel create(ChannelType type, String name, String description) {
+        Channel entity = new Channel(type, name, description, Instant.now());
         return SerializedFileStore.serialize(entity, getPath(entity.getId()));
     }
 
@@ -55,8 +55,8 @@ public class FileChannelService implements ChannelService {
 
 
     @Override
-    public Channel update(UUID id, String name, UUID serverId) {
-        Channel entity = findById(id).update(name, serverId, Instant.now());
+    public Channel update(UUID id, ChannelType type, String name, String description) {
+        Channel entity = findById(id).update(type, name, description, Instant.now());
         return SerializedFileStore.serialize(entity, getPath(id));
     }
 

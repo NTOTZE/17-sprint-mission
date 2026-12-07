@@ -19,25 +19,20 @@ public class User implements Serializable {
 
     /// 유저 프로필
     private String name;    //유저이름
-    private String imageUrl;
-
-    /// 계정 로그인 정보. 임시배치
     private String email;
     private String password;
 
-    public User(String name, String imageUrl, String email, String password, Instant updatedAt, Instant createdAt) {
+    public User(String name, String email, String password, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.name = name;
-        this.imageUrl = imageUrl;
         this.email = email;
         this.password = password;
-        this.updatedAt = updatedAt;
         this.createdAt = createdAt;
+        this.updatedAt = this.createdAt;
     }
 
-    public User update(String name, String imageUrl, String email, String password, Instant updatedAt) {
+    public User update(String name, String email, String password, Instant updatedAt) {
         this.name = name;
-        this.imageUrl = imageUrl;
         this.email = email;
         this.password = password;
         this.updatedAt = updatedAt;
@@ -46,16 +41,13 @@ public class User implements Serializable {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName()).append('{')
-                .append(name)
-                .append('(').append(id).append(')').append(',')
-                .append(" createdAt=").append(createdAt).append(',')
-                .append(" updatedAt=").append(updatedAt).append(',')
-                .append(" imageUrl=").append(imageUrl).append(',')
-                .append(" email=").append(email).append(',')
-                .append(" password=").append(password)
-                .append("}");
-        return sb.toString();
+        return getClass().getSimpleName() + '{' +
+                name +
+                '(' + id + ')' + ',' +
+                " createdAt=" + createdAt + ',' +
+                " updatedAt=" + updatedAt + ',' +
+                " email=" + email + ',' +
+                " password=" + password +
+                "}";
     }
 }

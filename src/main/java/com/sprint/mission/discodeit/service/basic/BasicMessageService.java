@@ -26,8 +26,7 @@ public class BasicMessageService implements MessageService {
         if (channelRepository.findById(channelId) == null)
             return null;
 
-        Instant now = Instant.now();
-        return messageRepository.save(new Message(content, authorId, channelId, now, now));
+        return messageRepository.save(new Message(content, authorId, channelId, Instant.now()));
     }
 
     @Override

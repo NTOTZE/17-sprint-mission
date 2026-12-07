@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public interface UserService {
     /// Create
-    User create(String name, String imageUrl, String email, String password);
+    User create(String name, String email, String password);
 
     /// Read
     User findById(UUID id);
@@ -17,7 +17,7 @@ public interface UserService {
     List<User> findAll();
 
     /// Update
-    User update(UUID id, String name, String imageUrl, String email, String password);
+    User update(UUID id, String name, String email, String password);
 
     /// Delete
     void delete(UUID id);

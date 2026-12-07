@@ -17,37 +17,35 @@ public class Channel implements Serializable {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    /// 채널 이름
+    private ChannelType type;
     private String name;
+    private String description;
 
-    /// 채널이 속한 서버 Id
-    private UUID serverId;
-
-    public Channel(String name, UUID serverId, Instant updatedAt, Instant createdAt) {
+    public Channel(ChannelType type, String name, String description, Instant createdAt) {
         this.id = UUID.randomUUID();
+        this.type = type;
         this.name = name;
-        this.serverId = serverId;
-        this.updatedAt = updatedAt;
+        this.description = description;
         this.createdAt = createdAt;
+        this.updatedAt = this.createdAt;
     }
 
-    public Channel update(String name, UUID serverId, Instant updatedAt) {
+    public Channel update(ChannelType type, String name, String serverId, Instant updatedAt) {
+        this.type = type;
         this.name = name;
-        this.serverId = serverId;
+        this.description = serverId;
         this.updatedAt = updatedAt;
         return this;
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName()).append('{')
-                .append(name)
-                .append('(').append(id).append(')').append(',')
-                .append(" createdAt=").append(createdAt).append(',')
-                .append(" updatedAt=").append(updatedAt).append(',')
-                .append(" serverId=").append(serverId).append(')')
-                .append("}");
-        return sb.toString();
+        return getClass().getSimpleName() + '{' +
+                name +
+                '(' + id + ')' + ',' +
+                " createdAt=" + createdAt + ',' +
+                " updatedAt=" + updatedAt + ',' +
+                " description=" + description + ')' +
+                "}";
     }
 }

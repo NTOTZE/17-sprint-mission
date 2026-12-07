@@ -33,8 +33,7 @@ public class FileMessageService implements MessageService {
             return null;
         if (channelService.findById(channelId) == null)
             return null;
-        Instant now = Instant.now();
-        Message entity = new Message(content, authorId, channelId, now, now);
+        Message entity = new Message(content, authorId, channelId, Instant.now());
         return SerializedFileStore.serialize(entity, getPath(entity.getId()));
     }
 

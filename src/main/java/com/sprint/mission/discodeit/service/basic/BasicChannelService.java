@@ -1,6 +1,7 @@
 package com.sprint.mission.discodeit.service.basic;
 
 import com.sprint.mission.discodeit.entity.Channel;
+import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.service.ChannelService;
 import lombok.RequiredArgsConstructor;
@@ -16,9 +17,8 @@ public class BasicChannelService implements ChannelService {
     private final ChannelRepository channelRepository;
 
     @Override
-    public Channel create(String name, UUID serverId) {
-        Instant now = Instant.now();
-        return channelRepository.save(new Channel(name, serverId, now, now));
+    public Channel create(ChannelType type, String name, String description) {
+        return channelRepository.save(new Channel(type, name, description, Instant.now()));
     }
 
     @Override
@@ -37,8 +37,8 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public Channel update(UUID id, String name, UUID serverId) {
-        Channel entity = channelRepository.findById(id).update(name, serverId, Instant.now());
+    public Channel update(UUID id, ChannelType type, String name, String description) {
+        Channel entity = channelRepository.findById(id).update(type, name, description, Instant.now());
         return channelRepository.save(entity);
     }
 
