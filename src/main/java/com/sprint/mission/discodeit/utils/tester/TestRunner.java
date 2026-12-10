@@ -19,12 +19,6 @@ import com.sprint.mission.discodeit.service.UserService;
 import com.sprint.mission.discodeit.service.basic.BasicChannelService;
 import com.sprint.mission.discodeit.service.basic.BasicMessageService;
 import com.sprint.mission.discodeit.service.basic.BasicUserService;
-import com.sprint.mission.discodeit.service.file.FileChannelService;
-import com.sprint.mission.discodeit.service.file.FileMessageService;
-import com.sprint.mission.discodeit.service.file.FileUserService;
-import com.sprint.mission.discodeit.service.jcf.JCFChannelService;
-import com.sprint.mission.discodeit.service.jcf.JCFMessageService;
-import com.sprint.mission.discodeit.service.jcf.JCFUserService;
 
 import java.util.*;
 import java.util.stream.IntStream;
@@ -35,18 +29,6 @@ public class TestRunner {
         UserService userService = null;
         MessageService messageService = null;
         switch (type) {
-            case JCF: {
-                channelService = JCFChannelService.getInstance();
-                userService = JCFUserService.getInstance();
-                messageService = JCFMessageService.getInstance(channelService, userService);
-                break;
-            }
-            case FILE: {
-                channelService = new FileChannelService();
-                userService = new FileUserService();
-                messageService = new FileMessageService(channelService, userService);
-                break;
-            }
             case BASIC_JCF: {
                 ChannelRepository channelRepository = JCFChannelRepository.getInstance();
                 UserRepository userRepository = JCFUserRepository.getInstance();
