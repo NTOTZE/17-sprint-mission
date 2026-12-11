@@ -12,8 +12,15 @@ public class BinaryContent {
     private final UUID id;
     private final Instant createdAt;
 
-    public BinaryContent(Instant createdAt) {
+    private final String fileName;
+    private final String contentType;
+    private final byte[] bytes;
+
+    public BinaryContent(String fileName, String contentType, byte[] bytes, Instant createdAt) {
         this.id = UUID.randomUUID();
+        this.fileName = fileName;
+        this.contentType = contentType;
+        this.bytes = bytes;
         this.createdAt = createdAt;
     }
 }

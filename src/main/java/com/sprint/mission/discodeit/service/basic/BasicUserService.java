@@ -17,7 +17,8 @@ public class BasicUserService implements UserService {
 
     @Override
     public User create(String name, String email, String password) {
-        return userRepository.save(new User(name, email, password, Instant.now()));
+        // TODO : 프로필 id 입력
+        return userRepository.save(new User(name, email, password, null, Instant.now()));
     }
 
     @Override
@@ -37,7 +38,8 @@ public class BasicUserService implements UserService {
 
     @Override
     public User update(UUID id, String name, String email, String password) {
-        User entity = userRepository.findById(id).update(name, email, password, Instant.now());
+        // TODO : 프로필 id 입력
+        User entity = userRepository.findById(id).update(name, email, password, null, Instant.now());
         return userRepository.save(entity);
     }
 

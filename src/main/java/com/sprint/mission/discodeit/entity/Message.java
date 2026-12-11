@@ -5,6 +5,7 @@ import lombok.Getter;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -21,7 +22,9 @@ public class Message  implements Serializable {
     private UUID authorId;
     private UUID channelId;
 
-    public Message(String content, UUID authorId, UUID channelId, Instant createdAt) {
+    private List<UUID> attachmentIds;
+
+    public Message(String content, UUID authorId, UUID channelId, List<UUID> attachmentIds, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.content = content;
         this.authorId = authorId;
@@ -30,7 +33,7 @@ public class Message  implements Serializable {
         this.updatedAt = this.createdAt;
     }
 
-    public Message update(String content, UUID authorId, UUID channelId, Instant updatedAt) {
+    public Message update(String content, UUID authorId, UUID channelId, List<UUID> attachmentIds, Instant updatedAt) {
         this.content = content;
         this.authorId = authorId;
         this.channelId = channelId;

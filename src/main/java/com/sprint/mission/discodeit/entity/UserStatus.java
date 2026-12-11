@@ -2,6 +2,7 @@ package com.sprint.mission.discodeit.entity;
 
 import lombok.Getter;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -14,11 +15,26 @@ public class UserStatus {
     private Instant updatedAt;
 
     private UUID userId;
+    private Instant lastActiveAt;
 
-    public UserStatus(UUID userId, Instant createdAt) {
+    public UserStatus(UUID userId, Instant lastActiveAt, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.userId = userId;
+        this.lastActiveAt = lastActiveAt;
         this.createdAt = createdAt;
         this.updatedAt = this.createdAt;
+    }
+
+    public void update(Instant lastActiveAt) {
+        if (lastActiveAt == null || lastActiveAt.equals(this.lastActiveAt))
+            return;
+
+        this.lastActiveAt = lastActiveAt;
+        this.updatedAt = Instant.now();
+    }
+
+    public boolean isOnline() {
+        return Duration.between(lastActiveAt, Instant.now())
+                .compareTo(Duration.ofMinutes(5)) < 0;
     }
 }

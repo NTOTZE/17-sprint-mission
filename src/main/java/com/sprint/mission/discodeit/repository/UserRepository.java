@@ -6,9 +6,9 @@ import java.util.List;
 import java.util.UUID;
 
 public interface UserRepository {
-    static final String DIRECTORY_NAME = "users";
-    static final String PRE_FIX = "user_";
-    static final String POST_FIX = ".ser";
+    String DIRECTORY_NAME = "users";
+    String PRE_FIX = "user_";
+    String POST_FIX = ".ser";
 
     User save(User entity);
 

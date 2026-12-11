@@ -22,20 +22,24 @@ public class User implements Serializable {
     private String email;
     private String password;
 
-    public User(String name, String email, String password, Instant createdAt) {
+    private UUID profileId;
+
+    public User(String name, String email, String password, UUID profileId, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.name = name;
         this.email = email;
         this.password = password;
         this.createdAt = createdAt;
+        this.profileId = profileId;
         this.updatedAt = this.createdAt;
     }
 
-    public User update(String name, String email, String password, Instant updatedAt) {
+    public User update(String name, String email, String password, UUID profileId, Instant updatedAt) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.updatedAt = updatedAt;
+        this.profileId = profileId;
         return this;
     }
 

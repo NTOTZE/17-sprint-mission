@@ -25,8 +25,8 @@ public class BasicMessageService implements MessageService {
             return null;
         if (channelRepository.findById(channelId) == null)
             return null;
-
-        return messageRepository.save(new Message(content, authorId, channelId, Instant.now()));
+        // TODO : 첨부파일 입력
+        return messageRepository.save(new Message(content, authorId, channelId, List.of(), Instant.now()));
     }
 
     @Override
@@ -46,7 +46,8 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public Message update(UUID id, String content, UUID authorId, UUID channelId) {
-        Message entity = messageRepository.findById(id).update(content, authorId, channelId, Instant.now());
+        // TODO : 첨부파일 입력
+        Message entity = messageRepository.findById(id).update(content, authorId, channelId, List.of(), Instant.now());
         return messageRepository.save(entity);
     }
 

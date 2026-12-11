@@ -15,12 +15,22 @@ public class ReadStatus {
 
     private UUID userId;
     private UUID channelId;
+    private Instant lastReadAt;
 
-    public ReadStatus(UUID userId, UUID channelId, Instant createdAt) {
+    public ReadStatus(UUID userId, UUID channelId, Instant lastReadAt, Instant createdAt) {
         this.id = UUID.randomUUID();
         this.userId = userId;
         this.channelId = channelId;
+        this.lastReadAt = lastReadAt;
         this.createdAt = createdAt;
         this.updatedAt = this.createdAt;
+    }
+
+    public void update(Instant lastReadAt) {
+        if (lastReadAt == null || lastReadAt.equals(this.lastReadAt))
+            return;
+
+        this.lastReadAt = lastReadAt;
+        this.updatedAt = Instant.now();
     }
 }
