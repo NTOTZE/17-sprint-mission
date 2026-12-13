@@ -13,18 +13,18 @@ import org.springframework.context.ConfigurableApplicationContext;
 
 @SpringBootApplication
 public class DiscodeitApplication {
-    static User setupUser(UserService userService) {
-        return userService.create("woody", "woody@codeit.com", "woody1234");
-    }
-
-    static Channel setupChannel(ChannelService channelService) {
-        return channelService.create(ChannelType.PUBLIC, "공지", null);
-    }
-
-    static void messageCreateTest(MessageService messageService, User author, Channel channel) {
-        Message message = messageService.create("안녕하세요.", author.getId(), channel.getId());
-        System.out.println("메시지 생성: " + message.getId());
-    }
+//    static User setupUser(UserService userService) {
+//        return userService.create("woody", "woody@codeit.com", "woody1234");
+//    }
+//
+//    static Channel setupChannel(ChannelService channelService) {
+//        return channelService.create(ChannelType.PUBLIC, "공지", null);
+//    }
+//
+//    static void messageCreateTest(MessageService messageService, User author, Channel channel) {
+//        Message message = messageService.create("안녕하세요.", author.getId(), channel.getId());
+//        System.out.println("메시지 생성: " + message.getId());
+//    }
 
     public static void main(String[] args) {
         ConfigurableApplicationContext context = SpringApplication.run(DiscodeitApplication.class, args);
@@ -33,10 +33,10 @@ public class DiscodeitApplication {
         ChannelService channelService = context.getBean(ChannelService.class);
         MessageService messageService = context.getBean(MessageService.class);
 
-        // 셋업
-        User user = setupUser(userService);
-        Channel channel = setupChannel(channelService);
-        // 테스트
-        messageCreateTest(messageService, user, channel);
+//        // 셋업
+//        User user = setupUser(userService);
+//        Channel channel = setupChannel(channelService);
+//        // 테스트
+//        messageCreateTest(messageService, user, channel);
     }
 }
