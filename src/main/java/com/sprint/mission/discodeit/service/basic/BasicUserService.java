@@ -46,23 +46,12 @@ public class BasicUserService implements UserService {
     }
 
     @Override
-    public UserDto findById(UUID id) {
+    public UserDto find(UUID id) {
         User entity = userRepository.findById(id);
         if (entity == null)
             throw new NoSuchElementException("유효하지 않은 id");
 
         return toDto(entity);
-    }
-
-    @Override
-    public List<UserDto> findAllById(List<UUID> ids) {
-        List<UUID> uniqueIds = ids.stream().distinct().toList();
-        List<User> entities = userRepository.findAllById(uniqueIds);
-
-        if (entities.size() != uniqueIds.size())
-            throw new NoSuchElementException("유효하지 않은 id가 포함되어 있음");
-
-        return entities.stream().map(this::toDto).toList();
     }
 
     @Override

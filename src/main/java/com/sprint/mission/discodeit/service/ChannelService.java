@@ -9,18 +9,11 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ChannelService {
-    /// Create
+
     ChannelDto createPublic(PublicChannelCreateRequest request);
     ChannelDto createPrivate(PrivateChannelCreateRequest request);
-
-    /// Read
-    ChannelDto findById(UUID id);
-
+    ChannelDto find(UUID id);
     List<ChannelDto> findAllByUserId(UUID userId);
-
-    /// Update
     ChannelDto update(UUID id, PublicChannelUpdateRequest request);
-
-    /// Delete
     void delete(UUID id);
 }

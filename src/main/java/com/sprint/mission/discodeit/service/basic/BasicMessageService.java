@@ -53,7 +53,7 @@ public class BasicMessageService implements MessageService {
     }
 
     @Override
-    public Message findById(UUID id) {
+    public Message find(UUID id) {
         Message entity = messageRepository.findById(id);
         if(entity == null)
             throw new NoSuchElementException("유효하지 않은 id");

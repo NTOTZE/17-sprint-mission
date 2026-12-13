@@ -9,17 +9,10 @@ import java.util.List;
 import java.util.UUID;
 
 public interface MessageService {
-    /// Create
+
     Message create(MessageCreateRequest request, List<BinaryContentCreateRequest> attachments);
-
-    /// Read
-    Message findById(UUID id);
-
+    Message find(UUID id);
     List<Message> findAllByChannelId(UUID channelId);
-
-    /// Update
     Message update(UUID id, MessageUpdateRequest request);
-
-    /// Delete
     void delete(UUID id);
 }

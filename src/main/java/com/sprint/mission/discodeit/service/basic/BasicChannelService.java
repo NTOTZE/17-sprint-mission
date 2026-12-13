@@ -54,7 +54,7 @@ public class BasicChannelService implements ChannelService {
     }
 
     @Override
-    public ChannelDto findById(UUID id) {
+    public ChannelDto find(UUID id) {
         Channel channel = channelRepository.findById(id);
         if (channel == null) {
             throw new NoSuchElementException("유효하지 않은 id");
