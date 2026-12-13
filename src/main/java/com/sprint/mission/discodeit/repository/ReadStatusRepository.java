@@ -11,12 +11,12 @@ public interface ReadStatusRepository {
     String PRE_FIX = "readStatus_";
     String POST_FIX = ".ser";
 
-    ReadStatus save(ReadStatus readStatus);
+    ReadStatus save(ReadStatus entity);
     Optional<ReadStatus> findById(UUID id);
     List<ReadStatus> findAll();
+    List<ReadStatus> findAllByUserId(UUID userId);
+    List<ReadStatus> findAllByChannelId(UUID channelId);
     boolean existsById(UUID id);
     void deleteById(UUID id);
 
-    List<ReadStatus> findAllByUserId(UUID userId);
-    List<ReadStatus> findAllByChannelId(UUID channelId);
 }

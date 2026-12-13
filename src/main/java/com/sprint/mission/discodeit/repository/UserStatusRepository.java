@@ -11,7 +11,7 @@ public interface UserStatusRepository {
     String PRE_FIX = "userStatus_";
     String POST_FIX = ".ser";
 
-    UserStatus save(UserStatus userStatus);
+    UserStatus save(UserStatus entity);
     Optional<UserStatus> findById(UUID id);
     Optional<UserStatus> findByUserId(UUID id);
     List<UserStatus> findAll();
