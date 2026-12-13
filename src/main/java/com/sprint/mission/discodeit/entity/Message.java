@@ -29,14 +29,14 @@ public class Message  implements Serializable {
         this.content = content;
         this.authorId = authorId;
         this.channelId = channelId;
+        this.attachmentIds = attachmentIds;
+
         this.createdAt = createdAt;
         this.updatedAt = this.createdAt;
     }
 
-    public Message update(String content, UUID authorId, UUID channelId, List<UUID> attachmentIds, Instant updatedAt) {
+    public Message update(String content, Instant updatedAt) {
         this.content = content;
-        this.authorId = authorId;
-        this.channelId = channelId;
         this.updatedAt = updatedAt;
         return this;
     }
