@@ -7,9 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ReadStatusRepository {
-    String DIRECTORY_NAME = "readStatuses";
-    String PRE_FIX = "readStatus_";
-    String POST_FIX = ".ser";
 
     ReadStatus save(ReadStatus entity);
     Optional<ReadStatus> findById(UUID id);

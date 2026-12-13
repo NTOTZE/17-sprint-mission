@@ -1,8 +1,11 @@
 package com.sprint.mission.discodeit.repository.file;
 
 import com.sprint.mission.discodeit.entity.ReadStatus;
+import com.sprint.mission.discodeit.entity.UserStatus;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
 import com.sprint.mission.discodeit.utils.SerializedFileStore;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
 
 import java.nio.file.Path;
@@ -12,7 +15,17 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
+@ConditionalOnProperty(prefix = "discodeit.repository", name = "type", havingValue = "file")
 public class FileReadStatusRepository implements ReadStatusRepository {
+    private final Path DIRECTORY;
+    private static final String PRE_FIX = "readStatus_";
+    private static final String POST_FIX = ".ser";
+
+    public FileReadStatusRepository(
+            @Value("${discodeit.repository.file-directory:.discodeit}") String fileDirectory
+    ) {
+        this.DIRECTORY = Path.of(fileDirectory).resolve(ReadStatus.class.getSimpleName());
+    }
 
     @Override
     public ReadStatus save(ReadStatus entity) {
@@ -61,7 +74,7 @@ public class FileReadStatusRepository implements ReadStatusRepository {
     }
 
     private Path getPath() {
-        return SerializedFileStore.DATA_HOME.resolve(DIRECTORY_NAME);
+        return DIRECTORY;
     }
 
     private Path getPath(UUID id) {

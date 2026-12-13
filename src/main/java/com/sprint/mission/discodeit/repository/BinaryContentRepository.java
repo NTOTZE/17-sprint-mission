@@ -7,9 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface BinaryContentRepository {
-    String DIRECTORY_NAME = "binaryContents";
-    String PRE_FIX = "binaryContent_";
-    String POST_FIX = ".ser";
 
     BinaryContent save(BinaryContent binaryContent);
     Optional<BinaryContent> findById(UUID id);

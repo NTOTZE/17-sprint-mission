@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class SerializedFileStore {
-    public static final Path DATA_HOME = Path.of(System.getProperty("user.dir"), "data");
+//    public static final Path DATA_HOME = Path.of(System.getProperty("user.dir"), "data");
 
     private SerializedFileStore() {
     }

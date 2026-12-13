@@ -7,9 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserRepository {
-    String DIRECTORY_NAME = "users";
-    String PRE_FIX = "user_";
-    String POST_FIX = ".ser";
 
     User save(User entity);
     User findById(UUID id);

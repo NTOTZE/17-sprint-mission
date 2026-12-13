@@ -6,9 +6,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface ChannelRepository {
-    String DIRECTORY_NAME = "channels";
-    String PRE_FIX = "channel_";
-    String POST_FIX = ".ser";
 
     Channel save(Channel entity);
 

@@ -7,9 +7,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserStatusRepository {
-    String DIRECTORY_NAME = "userStatuses";
-    String PRE_FIX = "userStatus_";
-    String POST_FIX = ".ser";
 
     UserStatus save(UserStatus entity);
     Optional<UserStatus> findById(UUID id);
