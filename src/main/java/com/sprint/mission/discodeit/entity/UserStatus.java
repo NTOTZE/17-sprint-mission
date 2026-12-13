@@ -2,12 +2,16 @@ package com.sprint.mission.discodeit.entity;
 
 import lombok.Getter;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 
 @Getter
-public class UserStatus {
+public class UserStatus implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     /// 도메인 공통 필드
     private final UUID id;
