@@ -19,6 +19,8 @@ public class FileUserRepository implements UserRepository {
 
     @Override
     public User save(User entity) {
+        Objects.requireNonNull(entity, "User는 null일 수 없음.");
+
         return SerializedFileStore.serialize(entity, getPath(entity.getId()));
     }
 
@@ -30,7 +32,6 @@ public class FileUserRepository implements UserRepository {
     @Override
     public List<User> findAllById(List<UUID> ids) {
         return ids.stream()
-                .distinct()
                 .map(this::getPath)
                 .map(path -> SerializedFileStore.deserialize(User.class, path))
                 .filter(Objects::nonNull)
@@ -44,12 +45,12 @@ public class FileUserRepository implements UserRepository {
                 .filter(path -> path.getFileName().toString().endsWith(POST_FIX))
                 .map(path -> SerializedFileStore.deserialize(User.class, path))
                 .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     @Override
-    public void delete(UUID id) {
-        SerializedFileStore.deleteFile(getPath(id));
+    public boolean delete(UUID id) {
+        return SerializedFileStore.deleteFile(getPath(id));
     }
 
     private Path getPath() {

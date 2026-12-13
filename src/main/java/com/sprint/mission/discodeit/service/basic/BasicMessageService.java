@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -22,21 +23,32 @@ public class BasicMessageService implements MessageService {
     @Override
     public Message create(String content, UUID authorId, UUID channelId) {
         if (userRepository.findById(authorId) == null)
-            return null;
+            throw new IllegalArgumentException("authorId가 유효하지 않음");
         if (channelRepository.findById(channelId) == null)
-            return null;
+            throw new IllegalArgumentException("channelId가 유효하지 않음");
+
         // TODO : 첨부파일 입력
         return messageRepository.save(new Message(content, authorId, channelId, List.of(), Instant.now()));
     }
 
     @Override
     public Message findById(UUID id) {
-        return messageRepository.findById(id);
+        Message entity = messageRepository.findById(id);
+        if(entity == null)
+            throw new NoSuchElementException("유효하지 않은 id");
+
+        return entity;
     }
 
     @Override
     public List<Message> findAllById(List<UUID> ids) {
-        return messageRepository.findAllById(ids);
+        List<UUID> uniqueIds  = ids.stream().distinct().toList();
+        List<Message> entities = messageRepository.findAllById(uniqueIds);
+
+        if(entities.size() != uniqueIds.size())
+            throw new NoSuchElementException("유효하지 않은 id가 포함되어 있음");
+
+        return entities;
     }
 
     @Override
@@ -46,9 +58,12 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public Message update(UUID id, String content, UUID authorId, UUID channelId) {
+        Message entity = messageRepository.findById(id);
+        if(entity == null)
+            throw new NoSuchElementException("유효하지 않은 id");
+
         // TODO : 첨부파일 입력
-        Message entity = messageRepository.findById(id).update(content, authorId, channelId, List.of(), Instant.now());
-        return messageRepository.save(entity);
+        return messageRepository.save(entity.update(content, authorId, channelId, List.of(), Instant.now()));
     }
 
     @Override

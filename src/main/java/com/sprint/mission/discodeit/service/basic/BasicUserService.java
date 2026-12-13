@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -23,12 +24,22 @@ public class BasicUserService implements UserService {
 
     @Override
     public User findById(UUID id) {
-        return userRepository.findById(id);
+        User entity = userRepository.findById(id);
+        if(entity == null)
+            throw new NoSuchElementException("유효하지 않은 id");
+
+        return entity;
     }
 
     @Override
     public List<User> findAllById(List<UUID> ids) {
-        return userRepository.findAllById(ids);
+        List<UUID> uniqueIds  = ids.stream().distinct().toList();
+        List<User> entities = userRepository.findAllById(uniqueIds);
+
+        if(entities.size() != uniqueIds.size())
+            throw new NoSuchElementException("유효하지 않은 id가 포함되어 있음");
+
+        return entities;
     }
 
     @Override
@@ -38,9 +49,12 @@ public class BasicUserService implements UserService {
 
     @Override
     public User update(UUID id, String name, String email, String password) {
+        User entity = userRepository.findById(id);
+        if(entity == null)
+            throw new NoSuchElementException("유효하지 않은 id");
+
         // TODO : 프로필 id 입력
-        User entity = userRepository.findById(id).update(name, email, password, null, Instant.now());
-        return userRepository.save(entity);
+        return userRepository.save(entity.update(name, email, password, null, Instant.now()));
     }
 
     @Override

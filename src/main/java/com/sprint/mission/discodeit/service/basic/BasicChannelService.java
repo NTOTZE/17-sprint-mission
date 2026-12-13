@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -23,12 +24,22 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public Channel findById(UUID id) {
-        return channelRepository.findById(id);
+        Channel entity = channelRepository.findById(id);
+        if(entity == null)
+            throw new NoSuchElementException("유효하지 않은 id");
+
+        return entity;
     }
 
     @Override
     public List<Channel> findAllById(List<UUID> ids) {
-        return channelRepository.findAllById(ids);
+        List<UUID> uniqueIds  = ids.stream().distinct().toList();
+        List<Channel> entities = channelRepository.findAllById(uniqueIds);
+
+        if(entities.size() != uniqueIds.size())
+            throw new NoSuchElementException("유효하지 않은 id가 포함되어 있음");
+
+        return entities;
     }
 
     @Override
@@ -38,8 +49,11 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public Channel update(UUID id, ChannelType type, String name, String description) {
-        Channel entity = channelRepository.findById(id).update(type, name, description, Instant.now());
-        return channelRepository.save(entity);
+        Channel entity = channelRepository.findById(id);
+        if(entity == null)
+            throw new NoSuchElementException("유효하지 않은 id");
+
+        return channelRepository.save(entity.update(type, name, description, Instant.now()));
     }
 
     @Override

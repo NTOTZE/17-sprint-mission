@@ -18,6 +18,6 @@ public interface MessageRepository {
 
     List<Message> findAll();
 
-    void delete(UUID id);
+    boolean delete(UUID id);
 
 }

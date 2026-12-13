@@ -18,5 +18,5 @@ public interface ChannelRepository {
 
     List<Channel> findAll();
 
-    void delete(UUID id);
+    boolean delete(UUID id);
 }

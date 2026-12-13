@@ -19,6 +19,8 @@ public class FileChannelRepository implements ChannelRepository {
 
     @Override
     public Channel save(Channel entity) {
+        Objects.requireNonNull(entity, "Channel은 null일 수 없음.");
+
         return SerializedFileStore.serialize(entity, getPath(entity.getId()));
     }
 
@@ -30,7 +32,6 @@ public class FileChannelRepository implements ChannelRepository {
     @Override
     public List<Channel> findAllById(List<UUID> ids) {
         return ids.stream()
-                .distinct()
                 .map(this::getPath)
                 .map(path -> SerializedFileStore.deserialize(Channel.class, path))
                 .filter(Objects::nonNull)
@@ -44,12 +45,12 @@ public class FileChannelRepository implements ChannelRepository {
                 .filter(path -> path.getFileName().toString().endsWith(POST_FIX))
                 .map(path -> SerializedFileStore.deserialize(Channel.class, path))
                 .filter(Objects::nonNull)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     @Override
-    public void delete(UUID id) {
-        SerializedFileStore.deleteFile(getPath(id));
+    public boolean delete(UUID id) {
+        return SerializedFileStore.deleteFile(getPath(id));
     }
 
     private Path getPath() {

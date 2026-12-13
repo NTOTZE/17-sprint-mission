@@ -57,9 +57,9 @@ public final class SerializedFileStore {
         }
     }
 
-    public static void deleteFile(Path path) {
+    public static boolean deleteFile(Path path) {
         try {
-            Files.delete(path);
+            return Files.deleteIfExists(path);
         } catch (IOException e) {
             throw new RuntimeException("파일 삭제 실패: " + path, e);
         }

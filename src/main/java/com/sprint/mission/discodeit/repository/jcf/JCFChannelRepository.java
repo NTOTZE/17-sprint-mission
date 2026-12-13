@@ -19,31 +19,22 @@ public class JCFChannelRepository implements ChannelRepository {
 
     @Override
     public Channel save(Channel entity) {
+        Objects.requireNonNull(entity, "Channel은 null일 수 없음.");
+
         data.put(entity.getId(), entity);
         return entity;
     }
 
     @Override
     public Channel findById(UUID id) {
-        try {
-            return getCheckedData(id);
-        } catch (NullPointerException e) {
-            return null;
-        }
+        return data.get(id);
     }
 
     @Override
     public List<Channel> findAllById(List<UUID> ids) {
         return ids.stream()
-                .map(i -> {
-                    try {
-                        return getCheckedData(i);
-                    } catch (NullPointerException e) {
-                        return null;
-                    }
-                })
+                .map(data::get)
                 .filter(Objects::nonNull)
-                .distinct()
                 .collect(Collectors.toList());
     }
 
@@ -53,16 +44,7 @@ public class JCFChannelRepository implements ChannelRepository {
     }
 
     @Override
-    public void delete(UUID id) {
-        getCheckedData(id);
-        data.remove(id);
-    }
-
-    private Channel getCheckedData(UUID id) {
-        try {
-            return data.get(id);
-        } catch (NullPointerException e) {
-            throw new NullPointerException("유효하지 않은 id");
-        }
+    public boolean delete(UUID id) {
+        return data.remove(id) != null;
     }
 }
