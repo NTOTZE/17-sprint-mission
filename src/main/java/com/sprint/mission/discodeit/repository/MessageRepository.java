@@ -11,13 +11,10 @@ public interface MessageRepository {
     String POST_FIX = ".ser";
 
     Message save(Message entity);
-
     Message findById(UUID id);
-
     List<Message> findAllById(List<UUID> ids);
-
     List<Message> findAll();
-
     boolean delete(UUID id);
 
+    List<Message> findAllByChannelId(UUID channelId);
 }

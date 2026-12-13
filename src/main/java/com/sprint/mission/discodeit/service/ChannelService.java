@@ -1,24 +1,25 @@
 package com.sprint.mission.discodeit.service;
 
-import com.sprint.mission.discodeit.entity.Channel;
-import com.sprint.mission.discodeit.entity.ChannelType;
+import com.sprint.mission.discodeit.dto.ChannelDto;
+import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
+import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface ChannelService {
     /// Create
-    Channel create(ChannelType type, String name, String description);
+    ChannelDto createPublic(PublicChannelCreateRequest request);
+    ChannelDto createPrivate(PrivateChannelCreateRequest request);
 
     /// Read
-    Channel findById(UUID id);
+    ChannelDto findById(UUID id);
 
-    List<Channel> findAllById(List<UUID> ids);
-
-    List<Channel> findAll();
+    List<ChannelDto> findAllByUserId(UUID userId);
 
     /// Update
-    Channel update(UUID id, ChannelType type, String name, String description);
+    ChannelDto update(UUID id, PublicChannelUpdateRequest request);
 
     /// Delete
     void delete(UUID id);

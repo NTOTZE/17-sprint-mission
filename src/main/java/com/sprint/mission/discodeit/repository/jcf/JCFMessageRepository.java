@@ -47,4 +47,11 @@ public class JCFMessageRepository implements MessageRepository {
     public boolean delete(UUID id) {
         return data.remove(id) != null;
     }
+
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(message -> channelId.equals(message.getChannelId()))
+                .toList();
+    }
 }

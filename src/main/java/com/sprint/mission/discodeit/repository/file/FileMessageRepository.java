@@ -53,6 +53,13 @@ public class FileMessageRepository implements MessageRepository {
         return SerializedFileStore.deleteFile(getPath(id));
     }
 
+    @Override
+    public List<Message> findAllByChannelId(UUID channelId) {
+        return findAll().stream()
+                .filter(message -> channelId.equals(message.getChannelId()))
+                .toList();
+    }
+
     private Path getPath() {
         return SerializedFileStore.DATA_HOME.resolve(DIRECTORY_NAME);
     }
