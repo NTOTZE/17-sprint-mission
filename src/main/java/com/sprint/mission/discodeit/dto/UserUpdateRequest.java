@@ -1,4 +1,9 @@
 package com.sprint.mission.discodeit.dto;
 
-public record UserUpdateRequest(String newUsername, String newEmail, String newPassword) {
+import jakarta.validation.constraints.NotBlank;
+
+public record UserUpdateRequest(
+        @NotBlank String newUsername,
+        @NotBlank String newEmail,
+        @NotBlank String newPassword) {
 }
