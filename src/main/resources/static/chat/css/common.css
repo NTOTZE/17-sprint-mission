@@ -21,6 +21,13 @@ input[type=checkbox] { accent-color:var(--accent); width:17px; height:17px; marg
 .avatar { display:inline-grid; place-items:center; width:38px; height:38px; background:hsl(var(--h, 250) 35% 42%); border-radius:50%; overflow:hidden; flex:none; color:white; }
 .avatar img { width:100%; height:100%; object-fit:cover; }
 .upload,.profile,.choices label { cursor:pointer; display:flex; align-items:center; gap:12px; }
+.profile { cursor:default; color:var(--muted); font-size:14px; }
+.profile strong { color:var(--text); font-size:18px; }
+.profile-details { margin:20px 0 0; border-top:1px solid var(--line); }
+.profile-details dt { margin-top:14px; font-size:13px; color:var(--muted); }
+.profile-details dd { display:flex; align-items:center; gap:10px; margin:3px 0 0; }
+.profile-details code { font-size:13px; user-select:all; }
+.profile-details button { flex:none; margin-left:auto; padding:4px 9px; background:#9687ff20; color:#c9beff; font-size:13px; }
 .upload .avatar,.profile .avatar { width:54px; height:54px; }
 .upload { color:#bcb1ff; }
 .choices { max-height:38vh; overflow:auto; }

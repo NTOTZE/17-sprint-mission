@@ -45,6 +45,46 @@ export function saveUser({username, email, password, profile}, id) {
   return api(id ? 'user/update?userId=' + id : 'user/create', id ? 'PUT' : 'POST', data)
 }
 
+function profileDate(value) {
+  if (!value) return '기록 없음'
+  return new Date(value).toLocaleString('ko-KR', {
+    dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Seoul'
+  })
+}
+
+function profileIdRow(label, id) {
+  const copy = id ? `<button type="button" aria-label="${label} 복사">복사</button>` : ''
+  return `<dt>${label}</dt><dd><code>${esc(id || '없음')}</code>${copy}</dd>`
+}
+
+function showProfile(user, dialog) {
+  modal('사용자 정보', `
+    <div class="profile">
+      <span class="portrait ${user.online ? 'online' : ''}">${avatar(user)}</span>
+      <div><strong>${esc(user.username)}</strong><div>${user.online ? '온라인' : '오프라인'}</div></div>
+    </div>
+    <dl class="profile-details">
+      <dt>이메일</dt><dd>${esc(user.email)}</dd>
+      ${profileIdRow('사용자 ID', user.id)}
+      ${profileIdRow('프로필 ID', user.profileId)}
+      <dt>가입일</dt><dd>${profileDate(user.createdAt)}</dd>
+      <dt>마지막 수정일</dt><dd>${profileDate(user.updatedAt)}</dd>
+    </dl>`)
+  photos(dialog)
+  for (const button of dialog.querySelectorAll('.profile-details button')) {
+    button.onclick = async () => {
+      const code = button.previousElementSibling
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        notice('ID를 복사했어요.')
+      } catch {
+        window.getSelection().selectAllChildren(code)
+        notice('선택된 ID를 직접 복사해 주세요.')
+      }
+    }
+  }
+}
+
 export function members(users, me, refresh) {
   function identity(user) {
     return `<span class="portrait ${user.online ? 'online' : ''}">${avatar(user)}</span><span class="truncate">${esc(user.username)}</span>`
@@ -61,7 +101,9 @@ export function members(users, me, refresh) {
   selfButton.innerHTML = identity(me)
   photos($('nav footer'))
   photos(memberList)
-  selfButton.onclick = $('#settings').onclick = () => {
+  selfButton.title = '내 상세정보'
+  selfButton.onclick = () => showProfile(me, dialog)
+  $('#settings').onclick = () => {
     const form = modal('내 정보 수정','<form>' + userFields(me) + '<button class="primary">저장</button></form>')
     preview(form)
     submit(form, async values => {
@@ -73,8 +115,6 @@ export function members(users, me, refresh) {
   }
   memberList.onclick = event => {
     const user = users.find(item => item.id === event.target.closest('button')?.dataset.id)
-    if (!user) return
-    modal(user.username, '<div class="profile">' + avatar(user) + (user.online ? '온라인' : '오프라인') + '</div>')
-    photos(dialog)
+    if (user) showProfile(user, dialog)
   }
 }
