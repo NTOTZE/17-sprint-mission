@@ -40,7 +40,7 @@ public class MessageController {
     @RequestMapping(path = "/update", method = RequestMethod.PUT)
     public ResponseEntity<MessageDto> update(
             @RequestParam("messageId") UUID messageId,
-            @RequestBody MessageUpdateRequest request
+            @Valid @RequestBody MessageUpdateRequest request
     ) {
         MessageDto messageDto = messageService.update(messageId, request);
         return ResponseEntity.ok(messageDto);
