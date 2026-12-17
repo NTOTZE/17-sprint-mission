@@ -60,7 +60,7 @@ public class BasicReadStatusService implements ReadStatusService {
     @Override
     public ReadStatus update(UUID id, ReadStatusUpdateRequest request) {
         ReadStatus status = find(id);
-        status.update(request.lastReadAt());
+        status.update(request.newLastReadAt());
         return readStatusRepository.save(status);
     }
 
