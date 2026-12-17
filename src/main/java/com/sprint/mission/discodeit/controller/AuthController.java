@@ -22,7 +22,7 @@ public class AuthController {
 
     @RequestMapping(path = "/login", method = RequestMethod.POST)
     public ResponseEntity<UserDto> login(
-            @Valid @RequestBody LoginRequest request
+            @RequestBody @Valid LoginRequest request
     ) {
         UserDto userDto = authService.login(request);
         return ResponseEntity.ok(userDto);

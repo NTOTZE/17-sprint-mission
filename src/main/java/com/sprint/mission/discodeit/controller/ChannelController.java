@@ -5,6 +5,7 @@ import com.sprint.mission.discodeit.dto.PrivateChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelCreateRequest;
 import com.sprint.mission.discodeit.dto.PublicChannelUpdateRequest;
 import com.sprint.mission.discodeit.service.ChannelService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +25,7 @@ public class ChannelController {
 
     @RequestMapping(path = "/createPublic", method = RequestMethod.POST)
     public ResponseEntity<ChannelDto> createPublic(
-            @RequestBody PublicChannelCreateRequest request
+            @RequestBody @Valid PublicChannelCreateRequest request
     ) {
         ChannelDto channelDto = channelService.createPublic(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(channelDto);
@@ -32,7 +33,7 @@ public class ChannelController {
 
     @RequestMapping(path = "/createPrivate", method = RequestMethod.POST)
     public ResponseEntity<ChannelDto> createPrivate(
-            @RequestBody PrivateChannelCreateRequest request
+            @RequestBody @Valid PrivateChannelCreateRequest request
     ) {
         ChannelDto channelDto = channelService.createPrivate(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(channelDto);
@@ -41,7 +42,7 @@ public class ChannelController {
     @RequestMapping(path = "/update", method = RequestMethod.PUT)
     public ResponseEntity<ChannelDto> update(
             @RequestParam("channelId") UUID channelId,
-            @RequestBody PublicChannelUpdateRequest request
+            @RequestBody @Valid PublicChannelUpdateRequest request
     ) {
         ChannelDto channelDto = channelService.update(channelId, request);
         return ResponseEntity.ok(channelDto);

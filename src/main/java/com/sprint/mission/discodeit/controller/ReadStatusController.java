@@ -4,6 +4,7 @@ import com.sprint.mission.discodeit.dto.ReadStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.ReadStatusDto;
 import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.service.ReadStatusService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +25,7 @@ public class ReadStatusController {
     /// 특정채널의 메시지 수신 정보 생성
     @RequestMapping(path = "/create", method = RequestMethod.POST)
     public ResponseEntity<ReadStatusDto> create(
-            @RequestBody ReadStatusCreateRequest request
+            @RequestBody @Valid ReadStatusCreateRequest request
     ) {
         ReadStatusDto readStatusDto = readStatusService.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(readStatusDto);
@@ -34,7 +35,7 @@ public class ReadStatusController {
     @RequestMapping(path = "/update", method = RequestMethod.PUT)
     public ResponseEntity<ReadStatusDto> update(
             @RequestParam("readStatusId") UUID readStatusId,
-            @RequestBody ReadStatusUpdateRequest request
+            @RequestBody @Valid ReadStatusUpdateRequest request
     ) {
         ReadStatusDto readStatusDto = readStatusService.update(readStatusId, request);
         return ResponseEntity.ok(readStatusDto);

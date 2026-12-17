@@ -27,7 +27,7 @@ public class UserController {
 
     @RequestMapping(path = "/create", method = RequestMethod.POST, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> create(
-            @Valid @RequestPart("userCreateRequest") UserCreateRequest request,
+            @RequestPart("userCreateRequest") @Valid UserCreateRequest request,
             @RequestPart(value = "profile", required = false) MultipartFile profile
     ) {
         Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
@@ -37,7 +37,7 @@ public class UserController {
     @RequestMapping(path = "/update", method = RequestMethod.PUT, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<UserDto> update(
             @RequestParam("userId") UUID userId,
-            @Valid @RequestPart("userUpdateRequest") UserUpdateRequest userUpdateRequest,
+            @RequestPart("userUpdateRequest") @Valid UserUpdateRequest userUpdateRequest,
             @RequestParam(value = "profile", required = false) MultipartFile profile
     ) {
         Optional<BinaryContentCreateRequest> profileRequest = BinaryContentRequestConverter.toRequest(profile);
@@ -60,7 +60,7 @@ public class UserController {
     @RequestMapping(path = "/updateUserStatusByUserId", method = RequestMethod.PUT)
     public ResponseEntity<UserStatus> updateUserStatusByUserId(
             @RequestParam("userId") UUID userId,
-            @Valid @RequestBody UserStatusUpdateRequest request
+            @RequestBody @Valid UserStatusUpdateRequest request
     ) {
         return ResponseEntity.ok(userStatusService.updateByUserId(userId, request));
     }
