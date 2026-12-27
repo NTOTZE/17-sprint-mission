@@ -1,8 +1,14 @@
 package com.sprint.mission.discodeit.dto;
 
-import jakarta.validation.constraints.NotEmpty;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
+@Schema(description = "수정할 Message 내용")
 public record MessageUpdateRequest(
-        @NotEmpty String newContent
+
+        @Nullable
+        @Size(min = 1)
+        String newContent
 ) {
 }

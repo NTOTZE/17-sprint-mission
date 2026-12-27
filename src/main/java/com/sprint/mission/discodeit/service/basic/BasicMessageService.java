@@ -11,6 +11,7 @@ import com.sprint.mission.discodeit.service.MessageService;
 import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.Objects;
@@ -67,7 +68,9 @@ public class BasicMessageService implements MessageService {
         Message message = messageRepository.findById(id).orElseThrow();
         ValidationUtils.requireNonNull(request, "request");
 
-        if (message.update(request.newContent()))
+        String newContent = StringUtils.hasText(request.newContent()) ? request.newContent() : message.getContent();
+
+        if (message.update(newContent))
             messageRepository.save(message);
 
         return toDto(message);
