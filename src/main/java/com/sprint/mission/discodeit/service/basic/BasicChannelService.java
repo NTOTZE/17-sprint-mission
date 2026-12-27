@@ -17,6 +17,7 @@ import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.time.Instant;
 import java.util.*;
@@ -90,7 +91,10 @@ public class BasicChannelService implements ChannelService {
         Channel channel = channelRepository.findById(id).orElseThrow();
         ValidationUtils.requireNonNull(request, "request");
 
-        if (channel.update(request.newName(), request.newDescription()))
+        String newName= StringUtils.hasText(request.newName()) ? request.newName() : channel.getName();
+        String newDescription = StringUtils.hasText(request.newDescription()) ? request.newDescription() : channel.getDescription();
+
+        if (channel.update(newName, newDescription))
             channelRepository.save(channel);
 
         return toDto(channel);

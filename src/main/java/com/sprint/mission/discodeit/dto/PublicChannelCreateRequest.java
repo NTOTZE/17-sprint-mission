@@ -1,10 +1,17 @@
 package com.sprint.mission.discodeit.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
+@Schema(description = "Public Channel 생성 정보")
 public record PublicChannelCreateRequest(
-        @NotBlank String name,
-        @NotNull String description
+
+        @NotNull
+        @Size(min = 1)
+        String name,
+
+        @NotNull
+        String description
 ) {
 }
