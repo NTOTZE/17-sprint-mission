@@ -8,11 +8,26 @@ import java.time.Instant;
 import java.util.UUID;
 
 public record ReadStatusDto(
-        @NotNull UUID id,
-        @NotNull @PastOrPresent Instant createdAt,
-        @NotNull @PastOrPresent Instant updatedAt,
-        @NotNull UUID userId,
-        @NotNull UUID channelId,
-        @Nullable @PastOrPresent Instant lastReadAt
+
+        @NotNull
+        UUID id,
+
+        @NotNull
+        @PastOrPresent
+        Instant createdAt,
+
+        @NotNull
+        @PastOrPresent
+        Instant updatedAt,
+
+        @NotNull
+        UUID userId,
+
+        @NotNull
+        UUID channelId,
+
+        @Nullable
+        @PastOrPresent
+        Instant lastReadAt
 ) {
 }
