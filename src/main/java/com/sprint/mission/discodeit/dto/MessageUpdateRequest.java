@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
 public record MessageUpdateRequest(
 
         @Nullable
-        @Size(min = 1)
+        @Size(min = 1, message = "newContent은 1자 이상이어야 합니다.")
         String newContent
 ) {
 }

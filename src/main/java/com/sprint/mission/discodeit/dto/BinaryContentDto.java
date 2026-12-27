@@ -7,21 +7,21 @@ import java.util.UUID;
 
 public record BinaryContentDto(
 
-        @NotNull
+        @NotNull(message = "id는 null일 수 없습니다.")
         UUID id,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "createdAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "createdAt은 현재 또는 과거 시점이어야 합니다.")
         Instant createdAt,
 
-        @NotNull
-        @Size(min = 1)
+        @NotNull(message = "filename은 null일 수 없습니다.")
+        @Size(min = 1, message = "filename은 1자 이상이어야 합니다.")
         String fileName,
 
-        @NotBlank
+        @NotBlank(message = "contentType은 null/empty/blank 일 수 없습니다.")
         String contentType,
 
-        @NotEmpty
+        @NotEmpty(message = "bytes는 null/empty 일 수 없습니다.")
         byte[] bytes
 ) {
 }

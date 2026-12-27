@@ -8,7 +8,7 @@ import org.jspecify.annotations.Nullable;
 public record PublicChannelUpdateRequest(
 
         @Nullable
-        @Size(min = 1)
+        @Size(min = 1, message = "newName은 1자 이상이어야 합니다.")
         String newName,
 
         @Nullable

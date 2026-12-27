@@ -9,8 +9,8 @@ import java.time.Instant;
 @Schema(description = "수정할 읽음 상태 정보")
 public record ReadStatusUpdateRequest(
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "newLastReadAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "newLastReadAt은 현재 또는 과거 시점이어야 합니다.")
         Instant newLastReadAt
 ) {
 }

@@ -12,14 +12,14 @@ import java.util.UUID;
 @Schema(description = "Message 읽음 상태 생성 정보")
 public record ReadStatusCreateRequest(
 
-        @NotNull
+        @NotNull(message = "userId는 null일 수 없습니다.")
         UUID userId,
 
-        @NotNull
+        @NotNull(message = "channelId는 null일 수 없습니다.")
         UUID channelId,
 
         @Nullable
-        @PastOrPresent
+        @PastOrPresent(message = "lastReadAt은 현재 또는 과거 시점이어야 합니다.")
         Instant lastReadAt
 ) {
 }

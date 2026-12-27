@@ -10,29 +10,29 @@ import java.util.UUID;
 
 public record MessageDto(
 
-        @NotNull
+        @NotNull(message = "id는 null일 수 없습니다.")
         UUID id,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "createdAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "createdAt은 현재 또는 과거 시점이어야 합니다.")
         Instant createdAt,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "updatedAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "updatedAt은 현재 또는 과거 시점이어야 합니다.")
         Instant updatedAt,
 
-        @NotNull
-        @Size(min = 1)
+        @NotNull(message = "content은 null일 수 없습니다.")
+        @Size(min = 1, message = "content은 1자 이상이어야 합니다.")
         String content,
 
-        @NotNull
+        @NotNull(message = "authorId는 null일 수 없습니다.")
         UUID authorId,
 
-        @NotNull
+        @NotNull(message = "channelId는 null일 수 없습니다.")
         UUID channelId,
 
-        @NotNull
-        List<@NotNull UUID>
+        @NotNull(message = "attachmentIds는 null일 수 없습니다.")
+        List<@NotNull(message = "attachmentIds의 각 요소는 null일 수 없습니다.") UUID>
         attachmentIds
 ) {
 }

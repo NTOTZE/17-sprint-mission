@@ -9,16 +9,16 @@ import org.jspecify.annotations.Nullable;
 public record UserUpdateRequest(
 
         @Nullable
-        @Size(min = 1)
+        @Size(min = 1, message = "newUsername은 1자 이상이어야 합니다.")
         String newUsername,
 
         @Nullable
-        @Email
-        @Size(min = 1)
+        @Email(message = "newEmail은 올바른 이메일 형식이어야 합니다.")
+        @Size(min = 1, message = "newEmail은 1자 이상이어야 합니다.")
         String newEmail,
 
         @Nullable
-        @Size(min = 1)
+        @Size(min = 1, message = "newPassword는 1자 이상이어야 합니다.")
         String newPassword
 ) {
 }

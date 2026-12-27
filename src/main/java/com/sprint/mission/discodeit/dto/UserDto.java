@@ -8,24 +8,24 @@ import java.util.UUID;
 
 public record UserDto(
 
-        @NotNull
+        @NotNull(message = "id는 null일 수 없습니다.")
         UUID id,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "createdAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "createdAt은 현재 또는 과거 시점이어야 합니다.")
         Instant createdAt,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "updatedAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "updatedAt은 현재 또는 과거 시점이어야 합니다.")
         Instant updatedAt,
 
-        @NotNull
-        @Size(min = 1)
+        @NotNull(message = "username은 null일 수 없습니다.")
+        @Size(min = 1, message = "username은 1자 이상이어야 합니다.")
         String username,
 
-        @NotNull
-        @Email
-        @Size(min = 1)
+        @NotNull(message = "email은 null일 수 없습니다.")
+        @Email(message = "email은 올바른 이메일 형식이어야 합니다.")
+        @Size(min = 1, message = "email은 1자 이상이어야 합니다.")
         String email,
 
         @Nullable

@@ -10,11 +10,11 @@ import java.util.UUID;
 @Schema(description = "User 온라인 상태 생성 정보")
 public record UserStatusCreateRequest(
 
-        @NotNull
+        @NotNull(message = "userId는 null일 수 없습니다.")
         UUID userId,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "lastActiveAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "lastActiveAt은 현재 또는 과거 시점이어야 합니다.")
         Instant lastActiveAt
 ) {
 }

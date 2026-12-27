@@ -12,24 +12,24 @@ import java.util.UUID;
 
 public record ChannelDto(
 
-        @NotNull
+        @NotNull(message = "id는 null일 수 없습니다.")
         UUID id,
 
-        @NotNull
+        @NotNull(message = "type은 null일 수 없습니다.")
         ChannelType type,
 
         @Nullable
-        @Size(min = 1)
+        @Size(min = 1, message = "name은 1자 이상이어야 합니다.")
         String name,
 
         @Nullable
         String description,
 
         @Nullable
-        List<@NotNull UUID> participantIds,
+        List<@NotNull(message = "participantIds의 각 요소는 null일 수 없습니다.") UUID> participantIds,
 
         @Nullable
-        @PastOrPresent
+        @PastOrPresent(message = "lastMessageAt은 현재 또는 과거 시점이어야 합니다.")
         Instant lastMessageAt
 ) {
 }

@@ -9,25 +9,25 @@ import java.util.UUID;
 
 public record ReadStatusDto(
 
-        @NotNull
+        @NotNull(message = "id는 null일 수 없습니다.")
         UUID id,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "createdAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "createdAt은 현재 또는 과거 시점이어야 합니다.")
         Instant createdAt,
 
-        @NotNull
-        @PastOrPresent
+        @NotNull(message = "updatedAt은 null일 수 없습니다.")
+        @PastOrPresent(message = "updatedAt은 현재 또는 과거 시점이어야 합니다.")
         Instant updatedAt,
 
-        @NotNull
+        @NotNull(message = "userId는 null일 수 없습니다.")
         UUID userId,
 
-        @NotNull
+        @NotNull(message = "channelId는 null일 수 없습니다.")
         UUID channelId,
 
         @Nullable
-        @PastOrPresent
+        @PastOrPresent(message = "lastReadAt은 현재 또는 과거 시점이어야 합니다.")
         Instant lastReadAt
 ) {
 }
