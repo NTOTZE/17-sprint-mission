@@ -8,6 +8,8 @@ import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.Message;
 import com.sprint.mission.discodeit.entity.ReadStatus;
+import com.sprint.mission.discodeit.exception.DiscodeitException;
+import com.sprint.mission.discodeit.exception.ErrorCode;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
@@ -51,7 +53,8 @@ public class BasicChannelService implements ChannelService {
                 .stream().distinct().toList();
 
         // userId 검증
-        participantIds.forEach(userId -> userRepository.findById(userId).orElseThrow());
+        participantIds.forEach(userId -> userRepository.findById(userId)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND)));
 
         Channel channel = Channel.createPrivate();
         List<ReadStatus> readStatuses = participantIds.stream()
@@ -66,14 +69,16 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto find(UUID id) {
-        Channel channel = channelRepository.findById(id).orElseThrow();
+        Channel channel = channelRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.CHANNEL_NOT_FOUND));
 
         return toDto(channel);
     }
 
     @Override
     public List<ChannelDto> findAllByUserId(UUID userId) {
-        userRepository.findById(userId).orElseThrow();
+        userRepository.findById(userId)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND));
 
         Set<UUID> joinedChannelIds = readStatusRepository.findAllByUserId(userId).stream()
                 .map(ReadStatus::getChannelId)
@@ -88,7 +93,8 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public ChannelDto update(UUID id, PublicChannelUpdateRequest request) {
-        Channel channel = channelRepository.findById(id).orElseThrow();
+        Channel channel = channelRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.CHANNEL_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         String newName= StringUtils.hasText(request.newName()) ? request.newName() : channel.getName();
@@ -102,7 +108,8 @@ public class BasicChannelService implements ChannelService {
 
     @Override
     public void delete(UUID id) {
-        channelRepository.findById(id).orElseThrow();
+        channelRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.CHANNEL_NOT_FOUND));
 
         messageRepository.findAllByChannelId(id)
                 .forEach(message -> messageRepository.deleteById(message.getId()));

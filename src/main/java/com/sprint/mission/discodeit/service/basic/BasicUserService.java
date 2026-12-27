@@ -7,6 +7,8 @@ import com.sprint.mission.discodeit.dto.UserUpdateRequest;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.User;
 import com.sprint.mission.discodeit.entity.UserStatus;
+import com.sprint.mission.discodeit.exception.DiscodeitException;
+import com.sprint.mission.discodeit.exception.ErrorCode;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
@@ -34,9 +36,9 @@ public class BasicUserService implements UserService {
         ValidationUtils.requireNonNull(request, "request");
 
         if (userRepository.existsByUsername(request.username()))
-            throw new IllegalArgumentException("이미 있는 username입니다: " + request.username());
+            throw new DiscodeitException(ErrorCode.DUPLICATE_USERNAME);
         if (userRepository.existsByEmail(request.email()))
-            throw new IllegalArgumentException("이미 있는 email입니다: " + request.email());
+            throw new DiscodeitException(ErrorCode.DUPLICATE_EMAIL);
 
         BinaryContent binaryContent = null;
         UUID profileId = null;
@@ -57,7 +59,8 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto find(UUID id) {
-        User user = userRepository.findById(id).orElseThrow();
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND));
 
         return toDto(user);
     }
@@ -69,7 +72,8 @@ public class BasicUserService implements UserService {
 
     @Override
     public UserDto update(UUID id, UserUpdateRequest request, Optional<BinaryContentCreateRequest> profile) {
-        User user = userRepository.findById(id).orElseThrow();
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         String newUsername = StringUtils.hasText(request.newUsername()) ? request.newUsername() : user.getUsername();
@@ -77,9 +81,9 @@ public class BasicUserService implements UserService {
         String newPassword = StringUtils.hasText(request.newPassword()) ? request.newPassword() : user.getPassword();
 
         if (!user.getUsername().equals(newUsername) && userRepository.existsByUsername(newUsername))
-            throw new IllegalArgumentException("이미 있는 username입니다: " + newUsername);
+            throw new DiscodeitException(ErrorCode.DUPLICATE_USERNAME);
         if (!user.getEmail().equals(newEmail) && userRepository.existsByEmail(newEmail))
-            throw new IllegalArgumentException("이미 있는 email입니다: " + newEmail);
+            throw new DiscodeitException(ErrorCode.DUPLICATE_EMAIL);
 
         BinaryContent newbinaryContent = null;
         UUID newProfileId = user.getProfileId();
@@ -101,7 +105,8 @@ public class BasicUserService implements UserService {
 
     @Override
     public void delete(UUID id) {
-        userRepository.findById(id).orElseThrow();
+        userRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND));
 
         // 바이너리 컨텐츠 바로 삭제하지 않음.
         // 추후 한번에 정리

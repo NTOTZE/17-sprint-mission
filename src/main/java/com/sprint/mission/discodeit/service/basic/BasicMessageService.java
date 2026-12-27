@@ -3,6 +3,8 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
+import com.sprint.mission.discodeit.exception.DiscodeitException;
+import com.sprint.mission.discodeit.exception.ErrorCode;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
@@ -31,8 +33,12 @@ public class BasicMessageService implements MessageService {
     public MessageDto create(MessageCreateRequest request,
                              List<BinaryContentCreateRequest> attachments) {
         ValidationUtils.requireNonNull(request, "request");
-        UUID authorId = userRepository.findById(request.authorId()).orElseThrow().getId();
-        UUID channelId = channelRepository.findById(request.channelId()).orElseThrow().getId();
+        UUID authorId = userRepository.findById(request.authorId())
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND))
+                .getId();
+        UUID channelId = channelRepository.findById(request.channelId())
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.CHANNEL_NOT_FOUND))
+                .getId();
         attachments = Objects.requireNonNullElse(attachments, List.of());
 
         List<BinaryContent> binaryContents = attachments.stream()
@@ -51,7 +57,8 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public MessageDto find(UUID id) {
-        Message entity = messageRepository.findById(id).orElseThrow();
+        Message entity = messageRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.MESSAGE_NOT_FOUND));
 
         return toDto(entity);
     }
@@ -65,7 +72,8 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public MessageDto update(UUID id, MessageUpdateRequest request) {
-        Message message = messageRepository.findById(id).orElseThrow();
+        Message message = messageRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.MESSAGE_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         String newContent = StringUtils.hasText(request.newContent()) ? request.newContent() : message.getContent();
@@ -78,7 +86,8 @@ public class BasicMessageService implements MessageService {
 
     @Override
     public void delete(UUID id) {
-        messageRepository.findById(id).orElseThrow();
+        messageRepository.findById(id)
+                .orElseThrow(() -> new DiscodeitException(ErrorCode.MESSAGE_NOT_FOUND));
 
         messageRepository.deleteById(id);
         //바이너리컨텐츠는 바로 삭제하지 않음.

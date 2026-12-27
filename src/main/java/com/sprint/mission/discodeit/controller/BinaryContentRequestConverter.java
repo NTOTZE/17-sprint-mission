@@ -1,6 +1,8 @@
 package com.sprint.mission.discodeit.controller;
 
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
+import com.sprint.mission.discodeit.exception.DiscodeitException;
+import com.sprint.mission.discodeit.exception.ErrorCode;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -25,7 +27,7 @@ public final class BinaryContentRequestConverter {
             );
             return Optional.of(request);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new DiscodeitException(ErrorCode.FILE_READ_ERROR, e);
         }
     }
 
