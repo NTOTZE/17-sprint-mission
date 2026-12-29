@@ -3,17 +3,17 @@ package com.sprint.mission.discodeit.service.basic;
 import com.sprint.mission.discodeit.dto.*;
 import com.sprint.mission.discodeit.entity.BinaryContent;
 import com.sprint.mission.discodeit.entity.Message;
-import com.sprint.mission.discodeit.exception.DiscodeitException;
-import com.sprint.mission.discodeit.exception.ErrorCode;
+import com.sprint.mission.discodeit.exception.BusinessException;
+import com.sprint.mission.discodeit.exception.BusinessErrorCode;
 import com.sprint.mission.discodeit.repository.BinaryContentRepository;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.MessageRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.service.MessageService;
+import com.sprint.mission.discodeit.utils.DefaultValueUtils;
 import com.sprint.mission.discodeit.utils.ValidationUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.Objects;
@@ -34,10 +34,10 @@ public class BasicMessageService implements MessageService {
                              List<BinaryContentCreateRequest> attachments) {
         ValidationUtils.requireNonNull(request, "request");
         UUID authorId = userRepository.findById(request.authorId())
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND))
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_NOT_FOUND))
                 .getId();
         UUID channelId = channelRepository.findById(request.channelId())
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.CHANNEL_NOT_FOUND))
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.CHANNEL_NOT_FOUND))
                 .getId();
         attachments = Objects.requireNonNullElse(attachments, List.of());
 
@@ -58,7 +58,7 @@ public class BasicMessageService implements MessageService {
     @Override
     public MessageDto find(UUID id) {
         Message entity = messageRepository.findById(id)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.MESSAGE_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.MESSAGE_NOT_FOUND));
 
         return toDto(entity);
     }
@@ -73,10 +73,10 @@ public class BasicMessageService implements MessageService {
     @Override
     public MessageDto update(UUID id, MessageUpdateRequest request) {
         Message message = messageRepository.findById(id)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.MESSAGE_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.MESSAGE_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
-        String newContent = StringUtils.hasText(request.newContent()) ? request.newContent() : message.getContent();
+        String newContent = DefaultValueUtils.defaultIfEmpty(request.newContent(), message.getContent());
 
         if (message.update(newContent))
             messageRepository.save(message);
@@ -87,7 +87,7 @@ public class BasicMessageService implements MessageService {
     @Override
     public void delete(UUID id) {
         messageRepository.findById(id)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.MESSAGE_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.MESSAGE_NOT_FOUND));
 
         messageRepository.deleteById(id);
         //바이너리컨텐츠는 바로 삭제하지 않음.

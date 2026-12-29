@@ -6,8 +6,8 @@ import com.sprint.mission.discodeit.dto.ReadStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.Channel;
 import com.sprint.mission.discodeit.entity.ChannelType;
 import com.sprint.mission.discodeit.entity.ReadStatus;
-import com.sprint.mission.discodeit.exception.DiscodeitException;
-import com.sprint.mission.discodeit.exception.ErrorCode;
+import com.sprint.mission.discodeit.exception.BusinessException;
+import com.sprint.mission.discodeit.exception.BusinessErrorCode;
 import com.sprint.mission.discodeit.repository.ChannelRepository;
 import com.sprint.mission.discodeit.repository.ReadStatusRepository;
 import com.sprint.mission.discodeit.repository.UserRepository;
@@ -32,19 +32,19 @@ public class BasicReadStatusService implements ReadStatusService {
     public ReadStatusDto create(ReadStatusCreateRequest request) {
         ValidationUtils.requireNonNull(request, "request");
         UUID userId = userRepository.findById(request.userId())
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND))
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_NOT_FOUND))
                 .getId();
         Channel channel = channelRepository.findById(request.channelId())
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.CHANNEL_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.CHANNEL_NOT_FOUND));
 
         if(channel.getType() == ChannelType.PRIVATE)
-            throw new DiscodeitException(ErrorCode.PRIVATE_CHANNEL_READ_STATUS_NOT_ALLOWED);
+            throw new BusinessException(BusinessErrorCode.PRIVATE_CHANNEL_READ_STATUS_NOT_ALLOWED);
 
         UUID channelId = channel.getId();
         boolean alreadyExists = readStatusRepository.findAllByUserId(userId).stream()
                 .anyMatch(status -> channelId.equals(status.getChannelId()));
         if (alreadyExists) {
-            throw new DiscodeitException(ErrorCode.DUPLICATE_READ_STATUS);
+            throw new BusinessException(BusinessErrorCode.DUPLICATE_READ_STATUS);
         }
 
         ReadStatus readStatus = new ReadStatus(userId, channelId, request.lastReadAt());
@@ -55,7 +55,7 @@ public class BasicReadStatusService implements ReadStatusService {
     @Override
     public ReadStatusDto find(UUID id) {
         ReadStatus readStatus = readStatusRepository.findById(id)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.READ_STATUS_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.READ_STATUS_NOT_FOUND));
 
         return toDto(readStatus);
     }
@@ -70,7 +70,7 @@ public class BasicReadStatusService implements ReadStatusService {
     @Override
     public ReadStatusDto update(UUID id, ReadStatusUpdateRequest request) {
         ReadStatus readStatus = readStatusRepository.findById(id)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.READ_STATUS_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.READ_STATUS_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         if(readStatus.update(request.newLastReadAt()))

@@ -3,7 +3,6 @@ package com.sprint.mission.discodeit.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
@@ -19,7 +18,6 @@ public record ReadStatusCreateRequest(
         UUID channelId,
 
         @Nullable
-        @PastOrPresent(message = "lastReadAt은 현재 또는 과거 시점이어야 합니다.")
         Instant lastReadAt
 ) {
 }

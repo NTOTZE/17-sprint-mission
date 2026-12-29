@@ -4,8 +4,8 @@ import com.sprint.mission.discodeit.dto.UserStatusCreateRequest;
 import com.sprint.mission.discodeit.dto.UserStatusDto;
 import com.sprint.mission.discodeit.dto.UserStatusUpdateRequest;
 import com.sprint.mission.discodeit.entity.UserStatus;
-import com.sprint.mission.discodeit.exception.DiscodeitException;
-import com.sprint.mission.discodeit.exception.ErrorCode;
+import com.sprint.mission.discodeit.exception.BusinessException;
+import com.sprint.mission.discodeit.exception.BusinessErrorCode;
 import com.sprint.mission.discodeit.repository.UserRepository;
 import com.sprint.mission.discodeit.repository.UserStatusRepository;
 import com.sprint.mission.discodeit.service.UserStatusService;
@@ -28,11 +28,11 @@ public class BasicUserStatusService implements UserStatusService {
     public UserStatusDto create(UserStatusCreateRequest request) {
         ValidationUtils.requireNonNull(request, "request");
         UUID userId = userRepository.findById(request.userId())
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_NOT_FOUND))
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_NOT_FOUND))
                 .getId();
 
         userStatusRepository.findByUserId(userId).ifPresent(s -> {
-            throw new DiscodeitException(ErrorCode.DUPLICATE_USER_STATUS);
+            throw new BusinessException(BusinessErrorCode.DUPLICATE_USER_STATUS);
         });
         UserStatus userStatus = new UserStatus(userId, request.lastActiveAt());
         userStatusRepository.save(userStatus);
@@ -42,7 +42,7 @@ public class BasicUserStatusService implements UserStatusService {
     @Override
     public UserStatusDto find(UUID id) {
         UserStatus userStatus = userStatusRepository.findById(id)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_STATUS_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_STATUS_NOT_FOUND));
 
         return toDto(userStatus);
     }
@@ -55,7 +55,7 @@ public class BasicUserStatusService implements UserStatusService {
     @Override
     public UserStatusDto update(UUID id, UserStatusUpdateRequest request) {
         UserStatus userStatus = userStatusRepository.findById(id)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_STATUS_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_STATUS_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         if (userStatus.update(request.newLastActiveAt()))
@@ -66,7 +66,7 @@ public class BasicUserStatusService implements UserStatusService {
     @Override
     public UserStatusDto updateByUserId(UUID userId, UserStatusUpdateRequest request) {
         UserStatus userStatus = userStatusRepository.findByUserId(userId)
-                .orElseThrow(() -> new DiscodeitException(ErrorCode.USER_STATUS_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(BusinessErrorCode.USER_STATUS_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
         if (userStatus.update(request.newLastActiveAt()))
