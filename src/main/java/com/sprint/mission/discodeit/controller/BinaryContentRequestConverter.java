@@ -3,6 +3,7 @@ package com.sprint.mission.discodeit.controller;
 import com.sprint.mission.discodeit.dto.BinaryContentCreateRequest;
 import com.sprint.mission.discodeit.exception.CommonErrorCode;
 import com.sprint.mission.discodeit.exception.CommonException;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -19,10 +20,16 @@ public final class BinaryContentRequestConverter {
         if (file == null || file.isEmpty())
             return Optional.empty();
 
+        String fileName = file.getOriginalFilename();
+        String contentType = file.getContentType();
+
+        if(!StringUtils.hasText(fileName) || !StringUtils.hasText(contentType))
+            throw new CommonException(CommonErrorCode.INVALID_FILE);
+
         try {
             BinaryContentCreateRequest request = new BinaryContentCreateRequest(
-                    file.getOriginalFilename(),
-                    file.getContentType(),
+                    fileName,
+                    contentType,
                     file.getBytes()
             );
             return Optional.of(request);

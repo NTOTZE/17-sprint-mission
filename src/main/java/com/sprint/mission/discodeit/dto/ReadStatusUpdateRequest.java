@@ -8,7 +8,8 @@ import java.time.Instant;
 @Schema(description = "수정할 읽음 상태 정보")
 public record ReadStatusUpdateRequest(
 
-        @NotNull(message = "newLastReadAt은 null일 수 없습니다.")
+        // 단일 필드인 updateRequest는 null 허용하지 않음
+        @NotNull
         Instant newLastReadAt
 ) {
 }

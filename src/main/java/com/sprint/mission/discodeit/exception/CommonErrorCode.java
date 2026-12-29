@@ -22,7 +22,11 @@ public enum CommonErrorCode implements ErrorCode {
             HttpStatus.BAD_REQUEST,
             "필수 요청 데이터가 누락되었습니다."),
 
-    // --- File ---
+    // --- File 4xx ---
+    INVALID_FILE(
+            HttpStatus.BAD_REQUEST,
+            "유효하지 않은 파일입니다."),
+    // --- File 5xx ---
     FILE_READ_ERROR(
             HttpStatus.INTERNAL_SERVER_ERROR,
             "파일을 읽는 중 오류가 발생했습니다."),
@@ -38,7 +42,6 @@ public enum CommonErrorCode implements ErrorCode {
     DIRECTORY_READ_ERROR(
             HttpStatus.INTERNAL_SERVER_ERROR,
             "디렉터리를 조회하는 중 오류가 발생했습니다."),
-
 
     // --- 처리되지 않은 예외 ---
     UNHANDLED_EXCEPTION(

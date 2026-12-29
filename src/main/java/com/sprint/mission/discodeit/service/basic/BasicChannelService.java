@@ -45,7 +45,7 @@ public class BasicChannelService implements ChannelService {
         Channel channel = Channel.createPublic(request.name(), request.description());
         channelRepository.save(channel);
 
-        return toDto(channel, null, null);
+        return toDto(channel, List.of(), null);
     }
 
     @Override
@@ -61,7 +61,7 @@ public class BasicChannelService implements ChannelService {
 
         Channel channel = Channel.createPrivate();
         List<ReadStatus> readStatuses = participantIds.stream()
-                .map(userId-> new ReadStatus(userId, channel.getId(), null))
+                .map(userId -> new ReadStatus(userId, channel.getId(), null))
                 .toList();
 
         readStatuses.forEach(readStatusRepository::save);
@@ -100,7 +100,7 @@ public class BasicChannelService implements ChannelService {
                 .orElseThrow(() -> new BusinessException(BusinessErrorCode.CHANNEL_NOT_FOUND));
         ValidationUtils.requireNonNull(request, "request");
 
-        String newName= DefaultValueUtils.defaultIfBlank(request.newName(), channel.getName());
+        String newName = DefaultValueUtils.defaultIfBlank(request.newName(), channel.getName());
         String newDescription = DefaultValueUtils.defaultIfEmpty(request.newDescription(), channel.getDescription());
 
         if (channel.update(newName, newDescription))
@@ -124,7 +124,7 @@ public class BasicChannelService implements ChannelService {
     }
 
     // --- Private Methods ---
-    private ChannelDto toDto(Channel channel, @Nullable List<UUID> participantIds, @Nullable Instant lastMessageAt) {
+    private ChannelDto toDto(Channel channel, List<UUID> participantIds, @Nullable Instant lastMessageAt) {
         return new ChannelDto(channel.getId(), channel.getType(), channel.getName(),
                 channel.getDescription(), participantIds, lastMessageAt);
     }
@@ -132,12 +132,12 @@ public class BasicChannelService implements ChannelService {
     private ChannelDto toDto(Channel channel) {
         UUID channelId = channel.getId();
 
-        List<UUID> participantIds = null;
-        if (channel.getType() == ChannelType.PRIVATE) {
-            participantIds = readStatusRepository.findAllByChannelId(channelId).stream()
+        List<UUID> participantIds = switch (channel.getType()) {
+            case PUBLIC -> List.of();
+            case PRIVATE -> readStatusRepository.findAllByChannelId(channelId).stream()
                     .map(ReadStatus::getUserId)
                     .toList();
-        }
+        };
 
         Instant lastMessageAt = messageRepository.findAllByChannelId(channelId).stream()
                 .map(Message::getCreatedAt)

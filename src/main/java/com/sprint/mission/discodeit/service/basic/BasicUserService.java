@@ -78,7 +78,7 @@ public class BasicUserService implements UserService {
 
         String newUsername = DefaultValueUtils.defaultIfBlank(request.newUsername(), user.getUsername());
         String newEmail = DefaultValueUtils.defaultIfBlank(request.newEmail(), user.getEmail());
-        String newPassword = DefaultValueUtils.defaultIfEmpty(request.newPassword(), user.getPassword());
+        String newPassword = DefaultValueUtils.defaultIfBlank(request.newPassword(), user.getPassword());
 
         if (!user.getUsername().equals(newUsername) && userRepository.existsByUsername(newUsername))
             throw new BusinessException(BusinessErrorCode.DUPLICATE_USERNAME);

@@ -10,7 +10,7 @@ import java.util.UUID;
 @Schema(description = "Private Channel 생성 정보")
 public record PrivateChannelCreateRequest(
 
-        @NotEmpty(message = "participantIds는 null/empty 일 수 없습니다.")
-        List<@NotNull(message = "participantIds의 각 요소는 null일 수 없습니다.") UUID> participantIds
+        @NotEmpty
+        List<@NotNull UUID> participantIds
 ) {
 }
